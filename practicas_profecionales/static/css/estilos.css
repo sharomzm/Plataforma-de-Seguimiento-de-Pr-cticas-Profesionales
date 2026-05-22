@@ -1,0 +1,341 @@
+/*
+ * estilos.css
+ * Tema para la aplicación de Prácticas Profesionales
+ * Basado en un diseño limpio con barra lateral azul.
+ */
+
+/* ----------------------------------- */
+/* REINICIO BÁSICO */
+/* ----------------------------------- */
+body {
+    margin: 0;
+    /* Fondo azul muy claro, similar al del diseño */
+    background: #eef3ff; 
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+/* ----------------------------------- */
+/* ESTRUCTURA PRINCIPAL (SIDEBAR + CONTENIDO) */
+/* ----------------------------------- */
+.container {
+    display: flex;
+    /* Asegura que el contenido ocupe todo el alto de la ventana */
+    min-height: 100vh; 
+}
+
+/* MENU LATERAL */
+.sidebar {
+    width: 260px; /* Ancho ajustado para mejor visualización */
+    /* Color de fondo principal azul oscuro */
+    background: #193c7f; 
+    color: white;
+    padding: 20px;
+    /* Fija el sidebar */
+    position: sticky; 
+    top: 0;
+    height: 100vh;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    /* Color de botón por defecto (azul claro) */
+    background: #1f4da3; 
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.menu-btn:hover {
+    background: #2b63cc;
+}
+
+.menu-btn.active {
+    /* Estilo para el botón de la sección activa */
+    background: #ffffff; 
+    color: #193c7f;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* CONTENIDO PRINCIPAL */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Manejo de secciones para la navegación JS */
+.seccion {
+    display: none;
+}
+
+.visible {
+    display: block;
+}
+
+/* ----------------------------------- */
+/* TARJETAS Y COMPONENTES DE VISTA */
+/* ----------------------------------- */
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    color: #193c7f;
+    border-bottom: 2px solid #eef3ff;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+/* Formulario dentro de tarjetas */
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="file"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box; /* Incluye padding en el ancho */
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.save-btn {
+    /* Botón de acción (Guardar, Subir, Enviar) */
+    background: #193c7f;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.save-btn:hover {
+    background: #1f4da3;
+}
+
+/* ----------------------------------- */
+/* BARRA DE PROGRESO (Horas) */
+/* ----------------------------------- */
+
+.progress-container {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    margin: 15px 0;
+    height: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    /* Color de la barra de progreso (azul) */
+    background-color: #1f4da3; 
+    border-radius: 10px 0 0 10px;
+    transition: width 0.5s ease-in-out;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ----------------------------------- */
+/* ESTILOS DE LOGIN */
+/* ----------------------------------- */
+
+.login-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #193c7f;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eef3ff;
+    padding-bottom: 10px;
+}
+
+.login-container button {
+    background: #193c7f;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.login-container button:hover {
+    background: #2b63cc;
+}
+
+.error {
+    color: #d9534f; /* Rojo de error */
+    background: #fdf5f5;
+    border: 1px solid #d9534f;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* ----------------------------------- */
+/* UTILIDADES ADICIONALES (Para Tutor/Supervisor) */
+/* ----------------------------------- */
+
+.card-container, .card-container-3 {
+    display: flex;
+    gap: 20px; 
+    margin-bottom: 20px;
+}
+
+.card-item, .card-item-3 {
+    flex: 1; 
+}
+
+.list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-group-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.list-group-item:last-child {
+    border-bottom: none;
+}
+.badge {
+    background-color: #aaa;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85em;
+}
+
+/* Estilo para el botón de cerrar sesión en el sidebar */
+.mt-auto {
+    margin-top: auto !important;
+}
+
+.error {
+    color: #900;
+    background-color: #fdd;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.success {
+    color: #090;
+    background-color: #dfd;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.btn-enviar {
+  background-color: #479ed4; /* color verde */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.btn-enviar:hover {
+  background-color: #4b79d5; /* verde más oscuro al pasar el mouse */
+}
+
+.input-fecha {
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 2px solid #2b63cc;
+  border-radius: 6px;
+  color: #333;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.input-fecha:hover, .input-fecha:focus {
+  border-color: #2b63cc;
+  background-color: #e8f5e9;
+  outline: none;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: #007BFF; /* azul */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #0056b3; /* azul más oscuro al pasar el mouse */
+}

@@ -1,0 +1,72 @@
+<section id="attachments" class="seccion">
+    <h2>Attachments</h2>
+
+    <div class="card">
+
+        {% if rol == "estudiante" %}
+            <p><strong>Subir documentos del estudiante:</strong></p>
+
+            <form method="POST" action="/upload_estudiante" enctype="multipart/form-data">
+                <label>Seleccionar archivo:</label>
+                <input type="file" name="archivo">
+
+                <button class="save-btn" type="submit">Subir Archivo</button>
+            </form>
+
+            <hr>
+            <h3>Archivos subidos</h3>
+            <ul>
+                {% for archivo in archivos_estudiante %}
+                    <li>{{ archivo.nombre }}</li>
+                {% else %}
+                    <p>No hay archivos subidos.</p>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+
+        {% if rol == "tutor" %}
+            <p><strong>Documentos del tutor:</strong></p>
+
+            <form method="POST" action="/upload_tutor" enctype="multipart/form-data">
+                <label>Seleccionar archivo:</label>
+                <input type="file" name="archivo">
+
+                <button class="save-btn" type="submit">Subir Archivo</button>
+            </form>
+
+            <hr>
+            <h3>Archivos subidos</h3>
+            <ul>
+                {% for archivo in archivos_tutor %}
+                    <li>{{ archivo.nombre }}</li>
+                {% else %}
+                    <p>No hay archivos subidos.</p>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+
+        {% if rol == "supervisor" %}
+            <p><strong>Documentos del supervisor:</strong></p>
+
+            <form method="POST" action="/upload_supervisor" enctype="multipart/form-data">
+                <label>Seleccionar archivo:</label>
+                <input type="file" name="archivo">
+
+                <button class="save-btn" type="submit">Subir Archivo</button>
+            </form>
+
+            <hr>
+            <h3>Archivos subidos</h3>
+            <ul>
+                {% for archivo in archivos_supervisor %}
+                    <li>{{ archivo.nombre }}</li>
+                {% else %}
+                    <p>No hay archivos subidos.</p>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    </div>
+</section>

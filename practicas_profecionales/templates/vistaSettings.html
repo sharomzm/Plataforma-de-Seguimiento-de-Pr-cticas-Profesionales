@@ -1,0 +1,66 @@
+<section id="settings" class="seccion">
+    <h2>Settings</h2>
+
+    <div class="card">
+        {% if rol == "estudiante" %}
+        <form method="POST" action="/actualizar_estudiante">
+
+            <p><strong>Nombre:</strong> {{ est.nombre|default("N/D") }}</p>
+            <p><strong>Carnet:</strong> {{ est.carnet|default("N/D") }}</p>
+            <p><strong>Carrera:</strong> {{ est.carrera|default("N/D") }}</p>
+
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" value="{{ estudiante.telefono }}">
+
+            <label>Correo Personal:</label>
+            <input type="text" name="correo" value="{{ estudiante.correo }}">
+
+            <label>Dirección:</label>
+            <input type="text" name="direccion" value="{{ estudiante.direccion }}">
+
+            <button class="save-btn" type="submit">Guardar Cambios</button>
+        </form>
+        {% endif %}
+
+
+        {% if rol == "tutor" %}
+        <form method="POST" action="/actualizar_tutor">
+
+            <p><strong>Nombre del Tutor:</strong> {{ tutor.nombre }}</p>
+
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" value="{{ tutor.telefono }}">
+
+            <label>Correo:</label>
+            <input type="text" name="correo" value="{{ tutor.correo }}">
+
+            <label>Dirección:</label>
+            <input type="text" name="direccion" value="{{ tutor.direccion }}">
+
+            <button class="save-btn" type="submit">Guardar Cambios</button>
+        </form>
+        {% endif %}
+
+
+        {% if rol == "supervisor" %}
+        <form method="POST" action="/actualizar_supervisor">
+
+            <p><strong>Empresa:</strong> {{ supervisor.empresa }}</p>
+            <p><strong>Universidad:</strong> {{ supervisor.universidad }}</p>
+            <p><strong>Nombre del Supervisor:</strong> {{ supervisor.nombre }}</p>
+
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" value="{{ supervisor.telefono }}">
+
+            <label>Correo:</label>
+            <input type="text" name="correo" value="{{ supervisor.correo }}">
+
+            <label>Dirección:</label>
+            <input type="text" name="direccion" value="{{ supervisor.direccion }}">
+
+            <button class="save-btn" type="submit">Guardar Cambios</button>
+        </form>
+        {% endif %}
+
+    </div>
+</section>

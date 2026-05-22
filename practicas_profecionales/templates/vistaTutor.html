@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tutor - Dashboard</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="menu-title">Panel del Tutor</h2>
+
+        <button onclick="mostrar('profile')" class="menu-btn active">Dashboard</button>
+        <button onclick="mostrar('attachments')" class="menu-btn">Evidencias</button>
+        <button onclick="mostrar('settings')" class="menu-btn">Configuración</button>
+        <button onclick="mostrar('help')" class="menu-btn">Ayuda</button>
+
+        <div class="mt-auto" style="padding: 10px;">
+            <a href="/logout" class="menu-btn" style="background: #dc3545; margin-top: 30px; text-align: center; display: block; text-decoration: none;">
+                Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        {% set tutor = tutor_data or {} %}
+        {% set estudiantes = estudiantes or [] %}
+        {% set evidencias = evidencias_dict or {} %}
+
+        <!-- ======================== DASHBOARD ======================== -->
+        <section id="profile" class="seccion visible">
+            <h2 class="mb-4">Bienvenido, {{ tutor.nombre }}</h2>
+
+            <div class="card">
+                <h3>Estudiantes Asignados</h3>
+
+                <ul class="list-group">
+                    {% for est in estudiantes %}
+                        <li class="list-group-item">
+                            <span style="font-weight: bold;">
+                                {{ est.nombre_estudiante|default('N/D') }} — {{ est.carrera|default('N/D') }}
+                            </span>
+
+                            <a href="#" class="badge">
+                                ID: {{ est.id_estudiante }}
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item" style="color: #666;">
+                            No tienes estudiantes asignados.
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Evidencias Recientes</h3>
+
+                {% if evidencias %}
+                    {% for id_est, lista in evidencias.items() %}
+                        <h4>Estudiante ID: {{ id_est }}</h4>
+
+                        <ul>
+                            {% for ev in lista %}
+                                <li>
+                                    <strong>{{ ev.titulo }}</strong>  
+                                    ({{ ev.fecha_subida }})
+                                    {% if ev.archivo %}
+                                        — <a href="{{ ev.archivo }}" target="_blank">Ver archivo</a>
+                                    {% endif %}
+                                    <br>
+                                    {{ ev.descripcion }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        <hr>
+                    {% endfor %}
+                {% else %}
+                    <p>No hay evidencias registradas.</p>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <!-- ======================== EVIDENCIAS ======================== -->
+        <section id="attachments" class="seccion">
+            <h2>Evidencias</h2>
+              <div class="card">
+                <h3>Evidencias Recientes</h3>
+
+                {% if evidencias %}
+                    {% for id_est, lista in evidencias.items() %}
+                        <h4>Estudiante ID: {{ id_est }}</h4>
+
+                        <ul>
+                            {% for ev in lista %}
+                                <li>
+                                    <strong>{{ ev.titulo }}</strong>  
+                                    ({{ ev.fecha_subida }})
+                                    {% if ev.archivo %}
+                                        — <a href="{{ ev.archivo }}" target="_blank">Ver archivo</a>
+                                    {% endif %}
+                                    <br>
+                                    {{ ev.descripcion }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        <hr>
+                    {% endfor %}
+                {% else %}
+                    <p>No hay evidencias registradas.</p>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <!-- ======================== CONFIGURACIÓN ======================== -->
+        <section id="settings" class="seccion">
+            <h2>Configuración</h2>
+            <div class="card">
+                <!-- Formulario de ejemplo -->
+                <form method="POST" action="/tutor/settings">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" value="{{ tutor.nombre|default('') }}" required>
+                    
+                    <label for="correo">Correo:</label>
+                    <input type="text" id="correo" name="correo" value="{{ tutor.correo|default('') }}" required>
+
+                    <button class="save-btn" type="submit">Guardar cambios</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ======================== AYUDA ======================== -->
+        <section id="help" class="seccion">
+            <h2>Centro de Ayuda</h2>
+
+            <div class="card">
+                <form method="POST" action="/tutor/enviar-ayuda">
+                    <label>Asunto:</label>
+                    <input type="text" name="asunto" required>
+
+                    <label>Mensaje:</label>
+                    <textarea name="mensaje" rows="5" required></textarea>
+
+                    <button type="submit" class="menu-btn">Enviar solicitud</button>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+function mostrar(seccionId) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
+    document.getElementById(seccionId).classList.add('visible');
+
+    document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector([onclick="mostrar('${seccionId}')"]).classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.seccion.visible')) mostrar('profile');
+});
+</script>
+
+</body>
+</html>

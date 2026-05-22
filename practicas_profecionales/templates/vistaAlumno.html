@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Estudiante - Dashboard</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>Estudiante</h2>
+        <button onclick="mostrar('profile')" class="menu-btn active">Mi Perfil</button>
+        <button onclick="mostrar('binnacles')" class="menu-btn">Bitácoras</button>
+        <button onclick="mostrar('settings')" class="menu-btn">Configuración</button>
+        <button onclick="mostrar('help')" class="menu-btn">Ayuda</button>
+        <div class="mt-auto" style="padding: 10px;">
+            <a href="/logout" class="menu-btn" style="background: #900; margin-top: 30px; text-align: center; display: block; text-decoration: none;">Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <main class="content">
+        {% set est = estudiante or {} %}
+        {% set archivos = archivos or [] %}
+        {% set bitacoras = bitacoras or [] %}
+
+        <!-- PERFIL -->
+        <section id="profile" class="seccion visible">
+            <h2>Mi Perfil</h2>
+            <div class="card">
+                <h3>Datos del Estudiante</h3>
+                <p><strong>Nombre:</strong> {{ est.nombre|default('N/D') }}</p>
+                <p><strong>Carnet:</strong> {{ est.carnet|default('N/D') }}</p>
+                <p><strong>Carrera:</strong> {{ est.carrera|default('N/D') }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Archivos / Evidencias</h3>
+                {% if evidencias %}
+                    <ul>
+                        {% for e in evidencias %}
+                            <li>
+                                <strong>{{ e.titulo }}</strong> - {{ e.descripcion|default('Sin descripción') }}
+                                {% if e.archivo %}
+                                    [<a href="{{ e.archivo }}" target="_blank">Ver archivo</a>]
+                                {% endif %}
+                                (Subido: {{ e.fecha_subida }})
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No hay evidencias registradas.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- BITÁCORAS -->
+       <section id="binnacles" class="seccion">
+  <h2>Bitácoras</h2>
+        <form id="formBitacora" method="POST" action="/estudiante/bitacoras" enctype="multipart/form-data">
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" name="titulo" required>
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha" class="input-fecha" required>
+            <label for="comentario">Comentario:</label>
+            <textarea id="comentario" name="comentario" required></textarea>
+            <label for="archivo">Documento adjunto:</label>
+            <input type="file" id="archivo" name="archivo" class="btn-archivo">
+            <form method="POST" action="/estudiante/bitacoras" enctype="multipart/form-data"></form>
+            <button class="save-btn" type="submit">  Enviar  </button>
+            </form>
+
+        {% if bitacoras %}
+            <div class="card">
+            {% for b in bitacoras %}
+                <p>{{ b.descripcion[:50] }}... (Fecha: {{ b.fecha }})</p>
+            {% endfor %}
+            </div>
+        {% else %}
+            <p>No hay bitácoras registradas.</p>
+        {% endif %}
+        </section>
+
+        <!-- CONFIGURACIÓN -->
+        <section id="settings" class="seccion">
+            <h2>Configuración</h2>
+            <div class="card">
+                <!-- Formulario de ejemplo -->
+                <form method="POST" action="/estudiante/settings">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" value="{{ est.nombre|default('') }}" required>
+                    
+                    <label for="correo">Correo:</label>
+                    <input type="text" id="correo" name="correo" value="{{ est.correo|default('') }}" required>
+
+                    <button class="save-btn" type="submit">Guardar cambios</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- AYUDA -->
+        <section id="help" class="seccion">
+            <h2>Ayuda</h2>
+            <div class="card">
+                <p>Si necesitas asistencia, puedes enviar un mensaje al soporte o a tu supervisor:</p>
+                <form method="POST" action="/estudiante/help">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Escriba su solicitud aquí..." required></textarea>
+                    <button class="save-btn" type="submit">Enviar Solicitud</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+function mostrar(seccionId) {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
+    document.getElementById(seccionId).classList.add('visible');
+
+    document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector([onclick="mostrar('${seccionId}')"]).classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('.seccion.visible')) mostrar('profile');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<section id="help" class="seccion">
+    <h2>Help</h2>
+
+    <div class="card">
+
+        {% if rol == "estudiante" %}
+            <h3>Ayuda para Estudiantes</h3>
+            <p>En esta sección podrás ver tus horas, prácticas y subir documentos requeridos.</p>
+            <p>Si necesitas soporte, contacta a tu tutor o al departamento académico.</p>
+        {% endif %}
+
+        {% if rol == "tutor" %}
+            <h3>Ayuda para Tutores</h3>
+            <p>Aquí podrás gestionar estudiantes asignados, validar horas y subir documentos.</p>
+            <p>Para soporte técnico, comunícate con el coordinador académico.</p>
+        {% endif %}
+
+        {% if rol == "supervisor" %}
+            <h3>Ayuda para Supervisores</h3>
+            <p>Supervise las prácticas de estudiantes, registre horas y suba documentos de la empresa.</p>
+            <p>Si necesita asistencia comuníquese con su enlace universitario.</p>
+        {% endif %}
+
+    </div>
+</section>
